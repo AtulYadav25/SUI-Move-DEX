@@ -6,7 +6,7 @@ module dex::usdc {
     use sui::tx_context::{Self, TxContext};
     use sui::coin;
 
-    struct USDC has drop {};
+    struct USDC has drop {}
 
     fun init(witness: USDC, ctx: &mut TxContext) {
         //Creating the USDC Currency
@@ -18,7 +18,7 @@ module dex::usdc {
             b"A Stable Coin USD on SUI",
             option::some(url::new_unsafe_from_bytes(b"https://s3.coinmarketcap.com/static-gravity/image/5a8229787b5e4c809b5914eef709b59a.png")),
             ctx
-        )
+        );
 
         transfer::public_transfer(treasury_cap, tx_context::sender(ctx));
 

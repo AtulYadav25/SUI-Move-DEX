@@ -5,9 +5,9 @@ module dex::eth {
     use sui::coin;
     use sui::tx_context::{Self, TxContext};
 
-    struct Eth has drop {}
+    struct ETH has drop {}
 
-    fun init(witness: Eth, ctx: &mut TxContext) {
+    fun init(witness: ETH, ctx: &mut TxContext) {
         let (treasury_cap, metadata) = coin::create_currency(
             witness,
             9,
@@ -16,7 +16,7 @@ module dex::eth {
             b"Ethereum Coin on SUI",
             option::some(url::new_unsafe_from_bytes(b"https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png")),
             ctx,
-        )
+        );
 
         transfer::public_transfer(treasury_cap, tx_context::sender(ctx));
 
@@ -25,6 +25,6 @@ module dex::eth {
 
     #[test_only]
     public fun init_for_testing(ctx: &mut TxContext) {
-        init(Eth {}, ctx)
+        init(ETH {}, ctx)
     }
 }
